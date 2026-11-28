@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   api,
   Button,
+  isAdmin,
   money,
   PageHeader,
   PageShell,
   Panel,
   Problem,
   readSession,
+  subscribeSession,
   TextField,
   type InventoryRow,
   type SalesTotal,
@@ -18,7 +20,9 @@ import {
 } from "@atelier/ui";
 
 export default function StudioPage() {
-  const [signedIn, setSignedIn] = useState(false);
+  const session = useSyncExternalStore(subscribeSession, readSession, () => null);
+  const admin = isAdmin(session);
+  const [ready, setReady] = useState(false);
   const [name, setName] = useState("Signet ring");
   const [price, setPrice] = useState("240");
   const [quantity, setQuantity] = useState("4");
@@ -29,7 +33,11 @@ export default function StudioPage() {
   const [inventory, setInventory] = useState<InventoryRow[]>([]);
 
   useEffect(() => {
-    setSignedIn(Boolean(readSession()));
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!admin) return;
     const from = new Date();
     from.setDate(from.getDate() - 30);
     const to = new Date();
@@ -37,7 +45,34 @@ export default function StudioPage() {
     const salesPath = `/api/v1/reports/sales?from=${from.toISOString()}&to=${to.toISOString()}`;
     api<SalesTotal[]>(salesPath).then(setSales).catch(() => setSales([]));
     api<InventoryRow[]>("/api/v1/reports/inventory").then(setInventory).catch(() => setInventory([]));
-  }, [message]);
+  }, [admin, message]);
+
+  if (!ready) {
+    return (
+      <PageShell>
+        <p className="text-sm text-neutral-500">Opening studio…</p>
+      </PageShell>
+    );
+  }
+
+  if (!admin) {
+    return (
+      <PageShell>
+        <PageHeader
+          eyebrow="Studio"
+          title="Admin only"
+          description="Studio is available to Admin accounts."
+        />
+        <p className="mt-8 text-sm text-neutral-600">
+          {session ? (
+            <>Signed in as {session.displayName}. <Link className="underline" href="/account">Switch account</Link> or <Link className="underline" href="/shop">return to the sale</Link>.</>
+          ) : (
+            <><Link className="underline" href="/account">Sign in</Link> with an Admin account to open Studio.</>
+          )}
+        </p>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -48,11 +83,6 @@ export default function StudioPage() {
       />
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_1fr]">
         <Panel title="New piece">
-          {!signedIn ? (
-            <p className="mb-4 text-sm text-neutral-600">
-              <Link className="underline" href="/account">Sign in</Link> before publishing.
-            </p>
-          ) : null}
           <form
             className="grid gap-4"
             onSubmit={async (event) => {
@@ -109,7 +139,7 @@ export default function StudioPage() {
             <TextField label="Quantity" value={quantity} onChange={setQuantity} required />
             {error ? <Problem error={error} /> : null}
             {message ? <p className="text-sm">Published. <Link className="underline" href={`/shop/products/${message}`}>View the piece</Link></p> : null}
-            <Button type="submit" disabled={pending || !signedIn}>Publish</Button>
+            <Button type="submit" disabled={pending}>Publish</Button>
           </form>
         </Panel>
         <div className="grid gap-6">

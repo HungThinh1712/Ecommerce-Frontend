@@ -4,19 +4,21 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { cartCount, subscribeCart } from "./cart";
-import { readSession, subscribeSession } from "./session";
+import { isAdmin, readSession, subscribeSession } from "./session";
 import type { ApiError } from "./api";
 
-const nav = [
+const publicNav = [
   { href: "/shop", label: "Sale" },
   { href: "/shop", label: "Jewelry" },
-  { href: "/studio", label: "Studio" },
 ];
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const session = useSyncExternalStore(subscribeSession, readSession, () => null);
   const count = useSyncExternalStore(subscribeCart, cartCount, () => 0);
+  const nav = isAdmin(session)
+    ? [...publicNav, { href: "/studio", label: "Studio" }]
+    : publicNav;
 
   return (
     <div className="min-h-screen bg-white text-neutral-950">
@@ -71,7 +73,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             <ul className="mt-4 space-y-2 text-sm text-neutral-600">
               <li><Link href="/shop">Sale</Link></li>
               <li><Link href="/account">Account</Link></li>
-              <li><Link href="/studio">Studio</Link></li>
+              {isAdmin(session) ? <li><Link href="/studio">Studio</Link></li> : null}
             </ul>
           </div>
           <div>

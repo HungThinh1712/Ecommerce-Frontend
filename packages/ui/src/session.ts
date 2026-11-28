@@ -41,3 +41,7 @@ export function subscribeSession(onStoreChange: () => void) {
     window.removeEventListener("storage", notify);
   };
 }
+
+export function isAdmin(session: Session | null | undefined) {
+  return Boolean(session?.roles?.includes("Admin"));
+}

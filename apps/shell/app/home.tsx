@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { addToCart, api, money, type Category, type ProductDetails, type ProductListItem, type ProductPage } from "@atelier/ui";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { addToCart, api, isAdmin, money, readSession, subscribeSession, type Category, type ProductDetails, type ProductListItem, type ProductPage } from "@atelier/ui";
 
 const offers: Record<string, { compareAt: number; finalSale?: boolean }> = {
   "10000000-0000-4000-8000-000000000003": { compareAt: 600 },
@@ -10,6 +10,8 @@ const offers: Record<string, { compareAt: number; finalSale?: boolean }> = {
 };
 
 export function HomePage() {
+  const session = useSyncExternalStore(subscribeSession, readSession, () => null);
+  const admin = isAdmin(session);
   const [products, setProducts] = useState<ProductListItem[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
@@ -37,9 +39,11 @@ export function HomePage() {
             <Link href="/shop" className="inline-flex h-12 items-center bg-white px-6 text-sm uppercase tracking-[0.14em] text-neutral-950 transition hover:bg-amber-50">
               Shop the sale
             </Link>
-            <Link href="/studio" className="inline-flex h-12 items-center border border-white/70 px-6 text-sm uppercase tracking-[0.14em] text-white transition hover:bg-white/10">
-              Open studio
-            </Link>
+            {admin ? (
+              <Link href="/studio" className="inline-flex h-12 items-center border border-white/70 px-6 text-sm uppercase tracking-[0.14em] text-white transition hover:bg-white/10">
+                Open studio
+              </Link>
+            ) : null}
           </div>
         </div>
       </section>
@@ -103,23 +107,33 @@ export function HomePage() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="grid gap-10 border-t border-neutral-200 pt-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">The atelier</p>
-            <h2 className="mt-2 max-w-lg font-serif text-3xl text-neutral-950">Publish a new piece from Studio when you are ready.</h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-neutral-600">Staff accounts can create a category, draft a product, and set it Active for the sale page.</p>
+      {admin ? (
+        <section className="mx-auto max-w-7xl px-6 pb-20">
+          <div className="grid gap-10 border-t border-neutral-200 pt-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">The atelier</p>
+              <h2 className="mt-2 max-w-lg font-serif text-3xl text-neutral-950">Publish a new piece from Studio when you are ready.</h2>
+              <p className="mt-4 max-w-md text-sm leading-6 text-neutral-600">Admin accounts can create a category, draft a product, and set it Active for the sale page.</p>
+            </div>
+            <div className="flex flex-wrap gap-4 lg:justify-end">
+              <Link href="/studio" className="inline-flex h-12 items-center bg-neutral-950 px-6 text-sm uppercase tracking-[0.14em] text-white">
+                Go to Studio
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-4 lg:justify-end">
-            <Link href="/studio" className="inline-flex h-12 items-center bg-neutral-950 px-6 text-sm uppercase tracking-[0.14em] text-white">
-              Go to Studio
-            </Link>
-            <Link href="/account" className="inline-flex h-12 items-center border border-neutral-300 px-6 text-sm uppercase tracking-[0.14em] text-neutral-950">
-              Sign in
+        </section>
+      ) : (
+        <section className="mx-auto max-w-7xl px-6 pb-20">
+          <div className="border-t border-neutral-200 pt-16">
+            <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">Visit</p>
+            <h2 className="mt-2 max-w-lg font-serif text-3xl text-neutral-950">Browse the house sale.</h2>
+            <p className="mt-4 max-w-md text-sm leading-6 text-neutral-600">Complimentary shipping on orders over $119, with returns within 30 days.</p>
+            <Link href="/shop" className="mt-8 inline-flex h-12 items-center bg-neutral-950 px-6 text-sm uppercase tracking-[0.14em] text-white">
+              Shop the sale
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
