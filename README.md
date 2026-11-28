@@ -13,7 +13,7 @@ The UI is a set of small Next.js apps that share one design package. In day-to-d
 | **account** | 3002 | Login and register |
 | **ordering** | 3003 | Bag and order pages |
 | **studio** | 3004 | Admin publish screen and light reports |
-| **@atelier/ui** | — | Shared API helper, session, cart, and layout pieces |
+| **@atelier/ui** | - | Shared API helper, session, cart, and layout pieces |
 
 ```mermaid
 flowchart TB
@@ -62,12 +62,12 @@ Tokens and the bag sit in `localStorage` (`maison-lumen-session`, `maison-lumen-
 
 ## Main screens
 
-- **Home** — sale hero, featured pieces, categories
-- **Shop** — filters, sort, landscape product tiles, add to bag
-- **Product detail** — variants, quantity, add to bag
-- **Bag / orders** — cart lines, place order, confirm or cancel
-- **Account** — sign in and register
-- **Studio** — Admin only. Create a product and set it Active. Also shows simple sales and inventory reports.
+- **Home** - sale hero, featured pieces, categories
+- **Shop** - filters, sort, landscape product tiles, add to bag
+- **Product detail** - variants, quantity, add to bag
+- **Bag / orders** - cart lines, place order, confirm or cancel
+- **Account** - sign in and register
+- **Studio** - Admin only. Create a product and set it Active. Also shows simple sales and inventory reports.
 
 Studio links hide from the nav when the signed-in user is not an Admin. Opening `/studio` without that role shows a short “Admin only” message.
 
