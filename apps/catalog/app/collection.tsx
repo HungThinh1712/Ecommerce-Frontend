@@ -220,47 +220,47 @@ function ProductCard({ product }: { product: ProductListItem }) {
           </span>
         ) : null}
       </Link>
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="flex flex-wrap items-baseline gap-x-2 text-[15px] leading-none text-neutral-950">
+      <div className="mt-4">
+        <div className="flex h-5 items-center justify-between gap-3">
+          <p className="flex min-w-0 flex-wrap items-center gap-x-2 text-[15px] leading-none text-neutral-950">
             <span>{money(product.fromPrice, product.currency)}</span>
             {percent > 0 ? (
               <span className="text-[15px] text-neutral-400 line-through">{money(offer.compareAt, product.currency)}</span>
             ) : null}
           </p>
-          {offer?.finalSale ? (
-            <span className="mt-2.5 inline-block bg-[#e10600] px-1.5 py-[3px] text-[11px] font-semibold leading-none text-white">Final Sale</span>
-          ) : null}
-          {!product.inStock ? <p className="mt-2 text-xs text-neutral-500">Out of stock</p> : null}
+          <button
+            type="button"
+            aria-label={`Add ${product.name} to bag`}
+            disabled={!product.inStock || adding}
+            onClick={() => {
+              setAdding(true);
+              api<ProductDetails>(`/api/v1/products/${product.id}`)
+                .then((details) => {
+                  const variant = details.variants.find((item) => item.isActive && item.inStock) ?? details.variants.find((item) => item.isActive);
+                  if (!variant) return;
+                  addToCart({
+                    variantId: variant.id,
+                    productId: details.id,
+                    productName: details.name,
+                    variantName: variant.name,
+                    sku: variant.sku,
+                    price: variant.price,
+                    currency: variant.currency,
+                    quantity: 1,
+                    imageUrl: product.primaryImageUrl,
+                  });
+                })
+                .finally(() => setAdding(false));
+            }}
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-neutral-800 disabled:text-neutral-300"
+          >
+            <BagIcon />
+          </button>
         </div>
-        <button
-          type="button"
-          aria-label={`Add ${product.name} to bag`}
-          disabled={!product.inStock || adding}
-          onClick={() => {
-            setAdding(true);
-            api<ProductDetails>(`/api/v1/products/${product.id}`)
-              .then((details) => {
-                const variant = details.variants.find((item) => item.isActive && item.inStock) ?? details.variants.find((item) => item.isActive);
-                if (!variant) return;
-                addToCart({
-                  variantId: variant.id,
-                  productId: details.id,
-                  productName: details.name,
-                  variantName: variant.name,
-                  sku: variant.sku,
-                  price: variant.price,
-                  currency: variant.currency,
-                  quantity: 1,
-                  imageUrl: product.primaryImageUrl,
-                });
-              })
-              .finally(() => setAdding(false));
-          }}
-          className="mt-0.5 text-neutral-800 disabled:text-neutral-300"
-        >
-          <BagIcon />
-        </button>
+        {offer?.finalSale ? (
+          <span className="mt-2.5 inline-block bg-[#e10600] px-1.5 py-[3px] text-[11px] font-semibold leading-none text-white">Final Sale</span>
+        ) : null}
+        {!product.inStock ? <p className="mt-2 text-xs text-neutral-500">Out of stock</p> : null}
       </div>
     </article>
   );
@@ -278,7 +278,7 @@ function TruckIcon() {
 
 function BagIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <svg viewBox="0 0 24 24" className="block h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
       <path d="M6 8h12l-1 12H7L6 8z" />
       <path d="M9 8V7a3 3 0 0 1 6 0v1" />
     </svg>
