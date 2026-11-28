@@ -127,17 +127,6 @@ Each config rewrites `/api/:path*` to `${API_URL}/api/:path*`. Feature apps set 
 
 Set `API_URL` before `npm run dev` or `npm run build` if the gateway is not on `http://localhost:8000`. There is no other secret in this repo. Tokens stay in the browser after login.
 
-## Postman
-
-This repo does not include a Postman collection. The API collection and environment are in the backend repo:
-
-- `postman/Ecommerce.local.postman_collection.json`
-- `postman/Ecommerce.local.postman_environment.json`
-
-`baseUrl` there is `http://localhost:8000`. The UI uses the same gateway through the Next rewrite, with `baseUrl` left off the browser path (`/api/v1/...`).
-
-The UI does not call every route in that collection. It does not call refresh-token, revoke-token, attribute routes, inventory reserve or release, payment, or `GET /api/v1/reports/orders`.
-
 ## Limitations
 
 - The access token is kept until sign out. The UI never calls refresh-token, so a token that the API rejects (the backend default life is 15 minutes) makes later calls fail until the user signs in again.
