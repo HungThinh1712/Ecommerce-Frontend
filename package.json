@@ -1,5 +1,5 @@
 {
-  "name": "maison-lumen",
+  "name": "ecommerce-frontend",
   "private": true,
   "workspaces": [
     "apps/*",
