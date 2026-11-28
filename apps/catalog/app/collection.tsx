@@ -72,7 +72,7 @@ export function Collection() {
 
   return (
     <div className="bg-white">
-      <section className="mx-auto max-w-7xl px-6 py-5">
+      <section className="mx-auto max-w-7xl px-6 py-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <button
             type="button"
@@ -140,10 +140,10 @@ export function Collection() {
         ) : null}
         {error ? <p className="a-problem mt-4">{error}</p> : null}
         {loading ? (
-          <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 8 }, (_, index) => (
               <div key={index} className="animate-pulse">
-                <div className="aspect-square bg-neutral-50" />
+                <div className="aspect-[4/3] bg-neutral-50" />
                 <div className="mt-4 h-4 w-24 bg-neutral-100" />
               </div>
             ))}
@@ -153,7 +153,7 @@ export function Collection() {
           <p className="a-empty mt-8">No pieces match this view. Publish one from Studio, or clear the filters.</p>
         ) : null}
         {!loading ? (
-          <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 items-start gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -197,10 +197,18 @@ function ProductCard({ product }: { product: ProductListItem }) {
   const [adding, setAdding] = useState(false);
 
   return (
-    <article className="group">
-      <Link href={`/shop/products/${product.id}`} className="relative block aspect-square overflow-hidden bg-white">
+    <article className="group flex h-full flex-col">
+      <Link
+        href={`/shop/products/${product.id}`}
+        className="relative block w-full overflow-hidden bg-neutral-50"
+        style={{ aspectRatio: "4 / 3" }}
+      >
         {product.primaryImageUrl ? (
-          <img src={product.primaryImageUrl} alt={product.name} className="absolute inset-0 h-full w-full object-contain" />
+          <img
+            src={product.primaryImageUrl}
+            alt={product.name}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-neutral-300">
             <RingMark />
@@ -212,16 +220,16 @@ function ProductCard({ product }: { product: ProductListItem }) {
           </span>
         ) : null}
       </Link>
-      <div className="mt-3 flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[15px] leading-none text-neutral-950">
-            {money(product.fromPrice, product.currency)}
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="flex flex-wrap items-baseline gap-x-2 text-[15px] leading-none text-neutral-950">
+            <span>{money(product.fromPrice, product.currency)}</span>
             {percent > 0 ? (
-              <span className="ml-2 text-[15px] text-neutral-400 line-through">{money(offer.compareAt, product.currency)}</span>
+              <span className="text-[15px] text-neutral-400 line-through">{money(offer.compareAt, product.currency)}</span>
             ) : null}
           </p>
           {offer?.finalSale ? (
-            <span className="mt-2 inline-block bg-[#e10600] px-1.5 py-[3px] text-[11px] font-semibold leading-none text-white">Final Sale</span>
+            <span className="mt-2.5 inline-block bg-[#e10600] px-1.5 py-[3px] text-[11px] font-semibold leading-none text-white">Final Sale</span>
           ) : null}
           {!product.inStock ? <p className="mt-2 text-xs text-neutral-500">Out of stock</p> : null}
         </div>

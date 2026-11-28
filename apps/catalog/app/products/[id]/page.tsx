@@ -23,25 +23,25 @@ export default function ProductPage() {
       .catch((reason: Error) => setError(reason.message));
   }, [params.id]);
 
-  if (error) return <p className="a-problem mx-auto mt-10 max-w-3xl">{error}</p>;
-  if (!product) return <p className="px-4 py-16 text-center text-sm text-neutral-500">Opening the piece…</p>;
+  if (error) return <p className="a-problem mx-auto mt-10 max-w-3xl px-6">{error}</p>;
+  if (!product) return <p className="px-6 py-16 text-center text-sm text-neutral-500">Opening the piece…</p>;
 
   const variant = product.variants.find((item) => item.id === variantId) ?? product.variants[0];
   const image = product.images.find((item) => item.isPrimary) ?? product.images[0];
 
   return (
-    <article className="mx-auto grid max-w-7xl gap-8 px-4 py-8 lg:grid-cols-2">
-      <div className="relative aspect-square bg-neutral-50">
-        {image ? <img src={image.url} alt={image.altText ?? product.name} className="h-full w-full object-contain p-10" /> : null}
+    <article className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-2 lg:items-start">
+      <div className="relative aspect-square overflow-hidden bg-neutral-50">
+        {image ? <img src={image.url} alt={image.altText ?? product.name} className="absolute inset-0 h-full w-full object-contain p-10" /> : null}
         <span className="absolute left-4 top-4 bg-red-700 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-white">Sale</span>
       </div>
-      <div>
+      <div className="lg:pt-4">
         <p className="text-xs text-neutral-500"><Link href="/shop">Sale</Link> / {product.name}</p>
         <h1 className="mt-3 font-serif text-4xl">{product.name}</h1>
         <p className="mt-4 text-lg">{variant ? money(variant.price, variant.currency) : "Unavailable"}</p>
-        <p className="mt-4 max-w-md text-sm text-neutral-600">{product.description || "A piece from the house collection."}</p>
+        <p className="mt-4 max-w-md text-sm leading-6 text-neutral-600">{product.description || "A piece from the house collection."}</p>
         <form
-          className="mt-6 grid max-w-sm gap-4"
+          className="mt-8 grid max-w-sm gap-4"
           onSubmit={(event) => {
             event.preventDefault();
             if (!variant) return;

@@ -24,8 +24,8 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         Complimentary shipping on orders over $119
       </div>
       <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
-          <Link href="/" className="text-xl font-semibold tracking-[0.18em]">LUMEN</Link>
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-6">
+          <Link href="/" className="shrink-0 text-xl font-semibold tracking-[0.18em]">LUMEN</Link>
           <nav className="hidden flex-1 items-center justify-center gap-8 text-[13px] uppercase tracking-[0.14em] md:flex">
             {nav.map((item) => (
               <Link key={item.label} href={item.href} className="hover:text-neutral-500">{item.label}</Link>
@@ -46,26 +46,26 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               className="h-9 w-40 rounded-full border border-neutral-300 px-4 text-sm outline-none focus:border-neutral-950"
             />
           </form>
-          <Link href="/account" className="text-sm" aria-label="Account">{session?.displayName ?? "Account"}</Link>
+          <Link href="/account" className="ml-auto text-sm md:ml-0" aria-label="Account">{session?.displayName ?? "Account"}</Link>
           <Link href="/orders" className="relative text-sm" aria-label="Bag">
             Bag
             {count > 0 ? <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-700 px-1 text-[11px] text-white">{count}</span> : null}
           </Link>
         </div>
-        <nav className="flex gap-5 overflow-x-auto border-t border-neutral-100 px-4 py-2 text-[12px] uppercase tracking-[0.14em] md:hidden">
+        <nav className="flex gap-5 overflow-x-auto border-t border-neutral-100 px-6 py-2 text-[12px] uppercase tracking-[0.14em] md:hidden">
           {nav.map((item) => (
             <Link key={item.label} href={item.href}>{item.label}</Link>
           ))}
         </nav>
       </header>
-      <div className="grid border-b border-neutral-200 text-center text-[11px] uppercase tracking-[0.12em] text-neutral-600 sm:grid-cols-3">
-        <p className="border-neutral-200 px-3 py-3 sm:border-r">Free shipping<br />Orders over $119</p>
-        <p className="border-neutral-200 px-3 py-3 sm:border-r">Return and exchange<br />Within 30 days</p>
-        <p className="px-3 py-3">One-year warranty<br />Every piece included</p>
+      <div className="mx-auto grid max-w-7xl border-b border-neutral-200 px-6 text-center text-[11px] uppercase tracking-[0.12em] text-neutral-600 sm:grid-cols-3">
+        <p className="border-neutral-200 px-3 py-4 sm:border-r">Free shipping<br />Orders over $119</p>
+        <p className="border-neutral-200 px-3 py-4 sm:border-r">Return and exchange<br />Within 30 days</p>
+        <p className="px-3 py-4">One-year warranty<br />Every piece included</p>
       </div>
       <main>{children}</main>
       <footer className="mt-16 border-t border-neutral-200 bg-neutral-50">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-3">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em]">The house</h2>
             <ul className="mt-4 space-y-2 text-sm text-neutral-600">
